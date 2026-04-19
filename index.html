@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trắc Nghiệm Phrasal Verbs - Tiếng Anh 9</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:'Nunito',sans-serif}
+body{background:#0f172a;color:#e2e8f0;overflow-x:hidden}
+.app-wrap{min-height:100%;width:100%;display:flex;flex-direction:column;align-items:center;padding:16px;background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0f172a 100%)}
+.card{background:#1e293b;border-radius:20px;padding:28px;width:100%;max-width:720px;box-shadow:0 8px 32px rgba(0,0,0,.4);border:1px solid #334155}
+h1{font-size:1.8rem;font-weight:900;text-align:center;background:linear-gradient(135deg,#38bdf8,#818cf8,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px}
+.subtitle{text-align:center;color:#94a3b8;font-size:.9rem;margin-bottom:24px}
+label{display:block;font-weight:700;margin-bottom:6px;color:#cbd5e1;font-size:.9rem}
+input[type=text]{width:100%;padding:12px 16px;border-radius:12px;border:2px solid #334155;background:#0f172a;color:#f1f5f9;font-size:1rem;font-family:inherit;outline:none;transition:.2s}
+input[type=text]:focus{border-color:#818cf8;box-shadow:0 0 0 3px rgba(129,140,248,.25)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 28px;border-radius:12px;border:none;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;transition:.2s;gap:8px}
+.btn-primary{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(99,102,241,.4)}
+.btn-danger{background:#dc2626;color:#fff}
+.btn-danger:hover{background:#b91c1c}
+.btn-ghost{background:#334155;color:#e2e8f0}
+.btn-ghost:hover{background:#475569}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.q-count{font-size:.85rem;color:#94a3b8;background:#0f172a;padding:6px 14px;border-radius:99px}
+.progress-bar{width:100%;height:6px;background:#0f172a;border-radius:99px;margin-bottom:20px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#6366f1,#c084fc);border-radius:99px;transition:width .3s}
+.question-block{margin-bottom:20px;padding:20px;background:#0f172a;border-radius:16px;border:1px solid #334155}
+.q-label{font-weight:800;color:#c084fc;font-size:.8rem;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.q-text{font-size:1.15rem;font-weight:700;color:#f1f5f9;margin-bottom:14px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:500px){.options{grid-template-columns:1fr}}
+.opt-btn{padding:10px 14px;border-radius:10px;border:2px solid #334155;background:#1e293b;color:#e2e8f0;font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer;text-align:left;transition:.15s}
+.opt-btn:hover{border-color:#818cf8;background:#253049}
+.opt-btn.selected{border-color:#818cf8;background:#312e81;color:#c7d2fe}
+.opt-btn.correct{border-color:#22c55e;background:#14532d;color:#bbf7d0}
+.opt-btn.wrong{border-color:#ef4444;background:#7f1d1d;color:#fecaca}
+.result-summary{text-align:center;padding:20px 0}
+.score-big{font-size:4rem;font-weight:900;background:linear-gradient(135deg,#38bdf8,#818cf8,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.score-label{font-size:1.1rem;color:#94a3b8;margin-bottom:16px}
+.stats-row{display:flex;justify-content:center;gap:24px;margin-bottom:20px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-val{font-size:1.5rem;font-weight:800;color:#f1f5f9}
+.stat-lbl{font-size:.75rem;color:#94a3b8}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+th{background:#334155;color:#cbd5e1;padding:10px 8px;text-align:left;font-weight:700;position:sticky;top:0}
+td{padding:8px;border-bottom:1px solid #1e293b;color:#cbd5e1}
+tr:nth-child(even){background:#0f172a}
+.table-wrap{max-height:300px;overflow:auto;border-radius:12px;border:1px solid #334155;margin-top:16px}
+.btns-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.screen{display:none}.screen.active{display:block}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.75rem;font-weight:700}
+.badge-ok{background:#14532d;color:#4ade80}
+.badge-no{background:#7f1d1d;color:#f87171}
+.timer-display{font-size:.85rem;color:#fbbf24;font-weight:700}
+.mb-12{margin-bottom:12px}.mb-20{margin-bottom:20px}.mt-8{margin-top:8px}
+.inline-confirm{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:12px;padding:10px;background:#7f1d1d;border-radius:12px;color:#fecaca;font-weight:600;font-size:.85rem}
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="app-wrap">
+   <div class="card" id="screen-login">
+    <h1 id="mainTitle">Trắc Nghiệm Double Comparatives</h1>
+    <p class="subtitle" id="mainSubtitle">Unit 2 - Structure</p>
+    <div class="mb-12"><label for="nameInput">Họ và tên</label> <input type="text" id="nameInput" placeholder="Nguyễn Văn A">
+    </div>
+    <div class="mb-20"><label for="classInput">Lớp</label> <input type="text" id="classInput" placeholder="9A1">
+    </div>
+    <div style="text-align:center"><button class="btn btn-primary" id="startBtn" onclick="startQuiz()">Bắt đầu làm bài ▶</button>
+    </div>
+    <div id="loginError" style="color:#f87171;text-align:center;margin-top:10px;font-size:.85rem;display:none"></div>
+    <div style="margin-top:24px;border-top:1px solid #334155;padding-top:16px">
+     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <h2 style="font-size:1rem;font-weight:800;color:#94a3b8">📊 Bảng tổng hợp kết quả</h2><button class="btn btn-danger" style="padding:6px 14px;font-size:.8rem" onclick="showClearConfirm()">Xóa bảng</button>
+     </div>
+     <div id="clearConfirm" style="display:none" class="inline-confirm">
+      Bạn chắc chắn muốn xóa? <button class="btn btn-danger" style="padding:4px 12px;font-size:.8rem" onclick="clearResults()">Xóa</button> <button class="btn btn-ghost" style="padding:4px 12px;font-size:.8rem" onclick="hideClearConfirm()">Hủy</button>
+     </div>
+     <div class="table-wrap" id="resultTableWrap">
+      <table>
+       <thead>
+        <tr>
+         <th>STT</th>
+         <th>Họ tên</th>
+         <th>Lớp</th>
+         <th>Đúng</th>
+         <th>Điểm</th>
+         <th>Thời gian</th>
+        </tr>
+       </thead>
+       <tbody id="resultBody"></tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="card screen" id="screen-quiz">
+    <div class="q-header">
+     <h1 id="quizTitle" style="font-size:1.2rem;margin-bottom:0">Phrasal Verbs Quiz</h1>
+     <div style="display:flex;gap:10px;align-items:center"><span class="timer-display" id="timer">⏱ 00:00</span> <span class="q-count" id="qCount">0/54</span>
+     </div>
+    </div>
+    <div class="progress-bar">
+     <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <div id="questionsContainer"></div>
+    <div style="text-align:center;margin-top:16px"><button class="btn btn-primary" id="submitBtn" onclick="submitQuiz()">Nộp bài ✅</button>
+    </div>
+   </div>
+   <div class="card screen" id="screen-result">
+    <div class="result-summary">
+     <div id="resultEmoji" style="font-size:3rem;margin-bottom:8px">
+      🎉
+     </div>
+     <div class="score-big" id="scoreDisplay">
+      0
+     </div>
+     <div class="score-label">
+      điểm / 10
+     </div>
+     <div class="stats-row">
+      <div class="stat">
+       <div class="stat-val" id="correctCount">
+        0
+       </div>
+       <div class="stat-lbl">
+        Câu đúng
+       </div>
+      </div>
+      <div class="stat">
+       <div class="stat-val" id="wrongCount">
+        0
+       </div>
+       <div class="stat-lbl">
+        Câu sai
+       </div>
+      </div>
+      <div class="stat">
+       <div class="stat-val" id="timeTaken">
+        00:00
+       </div>
+       <div class="stat-lbl">
+        Thời gian
+       </div>
+      </div>
+     </div>
+    </div>
+    <h2 style="font-size:1rem;font-weight:800;color:#94a3b8;margin-bottom:12px">📝 Chi tiết đáp án</h2>
+    <div id="reviewContainer"></div>
+    <div class="btns-row"><button class="btn btn-primary" onclick="resetQuiz()">Làm lại bài 🔄</button> <button class="btn btn-ghost" onclick="goHome()">Về trang chủ 🏠</button>
+    </div>
+   </div>
+  </div>
+  <script>
+const DATA=[
+{q:"The more you study, _____ you understand the material.",o:["the better","better","the best","best"],a:"the better"},
+{q:"_____ he worked, the more mistakes he made.",o:["The harder","Harder","The most hard","Most hard"],a:"The harder"},
+{q:"The more expensive the car, _____ the insurance.",o:["the higher","higher","the highest","highest"],a:"the higher"},
+{q:"_____ you exercise, the healthier you become.",o:["The more","More","The most","Most"],a:"The more"},
+{q:"The longer the movie, _____ people enjoy it.",o:["the less","less","the least","least"],a:"the less"},
+{q:"_____ you practice, the faster you can type.",o:["The more","More","The most","Most"],a:"The more"},
+{q:"The warmer the weather, _____ people want to swim.",o:["the more","more","the most","most"],a:"the more"},
+{q:"_____ the restaurant, the better the food quality.",o:["The more expensive","More expensive","The most expensive","Most expensive"],a:"The more expensive"},
+{q:"The larger the company, _____ employees it has.",o:["the more","more","the most","most"],a:"the more"},
+{q:"_____ you sleep, the more energetic you feel.",o:["The more","More","The most","Most"],a:"The more"},
+{q:"The colder it gets, _____ we need warm clothes.",o:["the more","more","the most","most"],a:"the more"},
+{q:"_____ he drank coffee, the more nervous he became.",o:["The more","More","The most","Most"],a:"The more"},
+{q:"The busier the schedule, _____ free time you have.",o:["the less","less","the least","least"],a:"the less"},
+{q:"_____ the book, the more interesting it is.",o:["The thicker","Thicker","The thickest","Thickest"],a:"The thicker"},
+{q:"The higher the mountain, _____ oxygen available.",o:["the less","less","the least","least"],a:"the less"},
+{q:"_____ you practice English, the more fluent you become.",o:["The more","More","The most","Most"],a:"The more"},
+{q:"The earlier you arrive, _____ choice of seats you get.",o:["the better","better","the best","best"],a:"the better"},
+{q:"_____ the student studies, the higher the grades.",o:["The more","More","The most","Most"],a:"The more"},
+{q:"The slower you drive, _____ fuel you consume.",o:["the less","less","the least","least"],a:"the less"},
+{q:"_____ people attended, the more successful the event.",o:["The more","More","The most","Most"],a:"The more"},
+{q:"The darker the room, _____ you can see.",o:["the less","less","the least","least"],a:"the less"},
+{q:"_____ you eat vegetables, the healthier your diet.",o:["The more","More","The most","Most"],a:"The more"},
+{q:"The longer you wait, _____ impatient you become.",o:["the more","more","the most","most"],a:"the more"},
+{q:"_____ he talked, the fewer people listened.",o:["The more","More","The most","Most"],a:"The more"},
+{q:"The smaller the town, _____ entertainment options.",o:["the fewer","fewer","the fewest","fewest"],a:"the fewer"},
+{q:"_____ technology advances, the faster life becomes.",o:["The more","More","The most","Most"],a:"The more"},
+{q:"The older the building, _____ maintenance it needs.",o:["the more","more","the most","most"],a:"the more"},
+{q:"_____ you read, the more vocabulary you gain.",o:["The more","More","The most","Most"],a:"The more"},
+{q:"The higher the altitude, _____ breathable the air.",o:["the less","less","the least","least"],a:"the less"},
+{q:"_____ money you save, the more security you have.",o:["The more","More","The most","Most"],a:"The more"},
+{q:"The closer you sit to the screen, _____ eye strain.",o:["the more","more","the most","most"],a:"the more"},
+{q:"_____ the weather, the more people go outside.",o:["The nicer","Nicer","The nicest","Nicest"],a:"The nicer"},
+{q:"The more traffic there is, _____ it takes to drive.",o:["the longer","longer","the longest","longest"],a:"the longer"},
+{q:"_____ creative you are, the more innovative your ideas.",o:["The more","More","The most","Most"],a:"The more"},
+{q:"The harder the exam, _____ students pass.",o:["the fewer","fewer","the fewest","fewest"],a:"the fewer"},
+{q:"_____ the price, the fewer people buy the product.",o:["The higher","Higher","The highest","Highest"],a:"The higher"},
+{q:"The more confident you are, _____ anxiety you experience.",o:["the less","less","the least","least"],a:"the less"},
+{q:"_____ friends you have, the happier you are.",o:["The more","More","The most","Most"],a:"The more"},
+{q:"The busier she is, _____ time she has for hobbies.",o:["the less","less","the least","least"],a:"the less"},
+{q:"_____ you worry, the worse your stress becomes.",o:["The more","More","The most","Most"],a:"The more"},
+{q:"The smaller the portion, _____ calories it contains.",o:["the fewer","fewer","the fewest","fewest"],a:"the fewer"},
+{q:"_____ skilled the athlete, the better the performance.",o:["The more","More","The most","Most"],a:"The more"},
+{q:"The more humid the climate, _____ comfortable it feels.",o:["the less","less","the least","least"],a:"the less"},
+{q:"_____ you multitask, the more mistakes you make.",o:["The more","More","The most","Most"],a:"The more"},
+{q:"The louder the noise, _____ concentration you have.",o:["the less","less","the least","least"],a:"the less"},
+{q:"_____ intelligent someone is, the easier problems seem.",o:["The more","More","The most","Most"],a:"The more"},
+{q:"The less you sleep, _____ your productivity drops.",o:["the more","more","the most","most"],a:"the more"},
+{q:"_____ a student participates in class, the more they learn.",o:["The more","More","The most","Most"],a:"The more"},
+{q:"The more diverse the team, _____ creative solutions emerge.",o:["the more","more","the most","most"],a:"the more"},
+{q:"_____ feedback you give, the better people improve.",o:["The more","More","The most","Most"],a:"The more"}
+];
+
+let questions=[],answers={},timerInterval,startTime;
+
+const defaultConfig={
+  quiz_title:"Trắc Nghiệm Double Comparatives",
+  subtitle:"Unit 2 - Structure",
+  background_color:"#0f172a",
+  surface_color:"#1e293b",
+  text_color:"#e2e8f0",
+  accent_color:"#818cf8",
+  danger_color:"#dc2626",
+  font_family:"Nunito",
+  font_size:16
+};
+
+function applyConfig(c){
+  const t=c.quiz_title||defaultConfig.quiz_title;
+  const s=c.subtitle||defaultConfig.subtitle;
+  document.getElementById('mainTitle').textContent=t;
+  document.getElementById('quizTitle').textContent=t;
+  document.getElementById('mainSubtitle').textContent=s;
+  const f=c.font_family||defaultConfig.font_family;
+  document.body.style.fontFamily=`${f}, sans-serif`;
+  const bg=c.background_color||defaultConfig.background_color;
+  const sf=c.surface_color||defaultConfig.surface_color;
+  const tx=c.text_color||defaultConfig.text_color;
+  const ac=c.accent_color||defaultConfig.accent_color;
+  document.querySelector('.app-wrap').style.background=`linear-gradient(135deg,${bg} 0%,${sf} 50%,${bg} 100%)`;
+  document.body.style.color=tx;
+  document.querySelectorAll('.card').forEach(el=>{el.style.background=sf;el.style.borderColor=bg});
+}
+
+if(window.elementSdk){
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange:async(c)=>applyConfig(c),
+    mapToCapabilities:(c)=>({
+      recolorables:[
+        {get:()=>c.background_color||defaultConfig.background_color,set:v=>{c.background_color=v;window.elementSdk.setConfig({background_color:v})}},
+        {get:()=>c.surface_color||defaultConfig.surface_color,set:v=>{c.surface_color=v;window.elementSdk.setConfig({surface_color:v})}},
+        {get:()=>c.text_color||defaultConfig.text_color,set:v=>{c.text_color=v;window.elementSdk.setConfig({text_color:v})}},
+        {get:()=>c.accent_color||defaultConfig.accent_color,set:v=>{c.accent_color=v;window.elementSdk.setConfig({accent_color:v})}},
+        {get:()=>c.danger_color||defaultConfig.danger_color,set:v=>{c.danger_color=v;window.elementSdk.setConfig({danger_color:v})}}
+      ],
+      borderables:[],
+      fontEditable:{get:()=>c.font_family||defaultConfig.font_family,set:v=>{c.font_family=v;window.elementSdk.setConfig({font_family:v})}},
+      fontSizeable:{get:()=>c.font_size||defaultConfig.font_size,set:v=>{c.font_size=v;window.elementSdk.setConfig({font_size:v})}}
+    }),
+    mapToEditPanelValues:(c)=>new Map([["quiz_title",c.quiz_title||defaultConfig.quiz_title]])
+  });
+}
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function generateQuestions(){
+  const selected=DATA.slice(0,50);
+  return selected.map((item,i)=>{
+    const opts=item.o.slice();
+    function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+    shuffleArray(opts);
+    return{id:i,text:item.q,correct:item.a,options:opts};
+  });
+}
+
+function renderQuestions(){
+  const c=document.getElementById('questionsContainer');
+  c.innerHTML='';
+  questions.forEach((q,i)=>{
+    const div=document.createElement('div');
+    div.className='question-block';
+    div.innerHTML=`<div class="q-label">Câu ${i+1}</div><div class="q-text">${q.text}</div><div class="options">${
+      q.options.map((o,j)=>`<button class="opt-btn" data-q="${i}" data-v="${j}" onclick="selectAnswer(${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`).join('')
+    }</div>`;
+    c.appendChild(div);
+  });
+  updateProgress();
+}
+
+function selectAnswer(qi,oi){
+  answers[qi]=oi;
+  document.querySelectorAll(`.opt-btn[data-q="${qi}"]`).forEach((b,j)=>{
+    b.classList.toggle('selected',j===oi);
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  const answered=Object.keys(answers).length;
+  document.getElementById('qCount').textContent=`${answered}/50`;
+  document.getElementById('progressFill').style.width=`${(answered/50)*100}%`;
+}
+
+function startQuiz(){
+  const name=document.getElementById('nameInput').value.trim();
+  const cls=document.getElementById('classInput').value.trim();
+  const err=document.getElementById('loginError');
+  if(!name||!cls){err.textContent='Vui lòng nhập đầy đủ họ tên và lớp!';err.style.display='block';return}
+  err.style.display='none';
+  questions=generateQuestions();
+  answers={};
+  showScreen('screen-quiz');
+  renderQuestions();
+  startTime=Date.now();
+  timerInterval=setInterval(()=>{
+    const s=Math.floor((Date.now()-startTime)/1000);
+    document.getElementById('timer').textContent=`⏱ ${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+  },1000);
+}
+
+function submitQuiz(){
+  clearInterval(timerInterval);
+  const elapsed=Math.floor((Date.now()-startTime)/1000);
+  const timeStr=`${String(Math.floor(elapsed/60)).padStart(2,'0')}:${String(elapsed%60).padStart(2,'0')}`;
+  let correct=0;
+  const review=document.getElementById('reviewContainer');
+  review.innerHTML='';
+  questions.forEach((q,i)=>{
+    const picked=answers[i]!==undefined?q.options[answers[i]]:null;
+    const isCorrect=picked===q.correct;
+    if(isCorrect)correct++;
+    const div=document.createElement('div');
+    div.className='question-block';
+    div.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span class="q-label" style="margin:0">Câu ${i+1}</span>
+      <span class="badge ${isCorrect?'badge-ok':'badge-no'}">${isCorrect?'Đúng ✓':'Sai ✗'}</span>
+    </div>
+    <div class="q-text" style="font-size:1rem;margin-bottom:10px">${q.text}</div>
+    <div style="font-size:.85rem;color:#cbd5e1">Đáp án đúng: <strong style="color:#4ade80">${q.correct}</strong></div>
+    ${!isCorrect&&picked?`<div style="font-size:.85rem;color:#f87171">Bạn chọn: ${picked}</div>`:''}
+    ${answers[i]===undefined?`<div style="font-size:.85rem;color:#fbbf24">Chưa trả lời</div>`:''}`;
+    review.appendChild(div);
+  });
+  const score=Math.round((correct/50)*100)/10;
+  document.getElementById('scoreDisplay').textContent=score.toFixed(1);
+  document.getElementById('correctCount').textContent=correct;
+  document.getElementById('wrongCount').textContent=50-correct;
+  document.getElementById('timeTaken').textContent=timeStr;
+  document.getElementById('resultEmoji').textContent=score>=8?'🏆':score>=5?'😊':'💪';
+  showScreen('screen-result');
+  // save
+  const name=document.getElementById('nameInput').value.trim();
+  const cls=document.getElementById('classInput').value.trim();
+  const results=JSON.parse(localStorage.getItem('dcquiz_results')||'[]');
+  results.push({name,cls,correct,score:score.toFixed(1),time:new Date().toLocaleString('vi-VN')});
+  localStorage.setItem('dcquiz_results',JSON.stringify(results));
+}
+
+function showScreen(id){
+  document.querySelectorAll('.card').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));
+  const target=document.getElementById(id);
+  target.classList.add('active');
+  if(!target.classList.contains('screen')){/* login screen is not .screen */}
+  if(id==='screen-login'){
+    document.getElementById('screen-login').style.display='block';
+    document.getElementById('screen-quiz').style.display='none';
+    document.getElementById('screen-result').style.display='none';
+    loadResults();
+  }else if(id==='screen-quiz'){
+    document.getElementById('screen-login').style.display='none';
+    document.getElementById('screen-quiz').style.display='block';
+    document.getElementById('screen-result').style.display='none';
+  }else{
+    document.getElementById('screen-login').style.display='none';
+    document.getElementById('screen-quiz').style.display='none';
+    document.getElementById('screen-result').style.display='block';
+  }
+  window.scrollTo(0,0);
+}
+
+function resetQuiz(){
+  questions=generateQuestions();
+  answers={};
+  showScreen('screen-quiz');
+  renderQuestions();
+  startTime=Date.now();
+  timerInterval=setInterval(()=>{
+    const s=Math.floor((Date.now()-startTime)/1000);
+    document.getElementById('timer').textContent=`⏱ ${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+  },1000);
+}
+
+function goHome(){showScreen('screen-login')}
+
+function loadResults(){
+  const results=JSON.parse(localStorage.getItem('dcquiz_results')||'[]');
+  const tbody=document.getElementById('resultBody');
+  tbody.innerHTML=results.length?results.map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td>${r.cls}</td><td>${r.correct}/50</td><td>${r.score}</td><td>${r.time}</td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;color:#64748b;padding:20px">Chưa có kết quả nào</td></tr>';
+}
+
+function showClearConfirm(){document.getElementById('clearConfirm').style.display='flex'}
+function hideClearConfirm(){document.getElementById('clearConfirm').style.display='none'}
+function clearResults(){localStorage.removeItem('dcquiz_results');loadResults();hideClearConfirm()}
+
+loadResults();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9eeccccb320f9c94',t:'MTc3NjYxMTA0OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
